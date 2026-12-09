@@ -1,6 +1,6 @@
 # 😀 Emojis for Posts and Pages 👍
 
-![WordPress Version](https://img.shields.io/badge/WordPress-7.1.4%20tested-blue.svg)
+![WordPress Version](https://img.shields.io/badge/WordPress-7.2%20tested-blue.svg)
 ![PHP Version](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)
 ![License](https://img.shields.io/badge/License-GPL%20v2-green.svg)
 
