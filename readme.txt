@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/gunjanjaswal
 Tags: emoji, reactions, feedback, comments, social
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -94,6 +94,12 @@ Yes, basic statistics are available on the plugin settings page. More detailed a
 
 == Changelog ==
 
+= 1.4.0 =
+* New: a "Hide reactions on this post" checkbox in the post editor sidebar, so you can turn reactions off for a single post or page.
+* Fix: the stylesheet, script and Noto Color Emoji font now load only on pages that actually show reactions, instead of on every page of the site.
+* Reactions now appear only under the post being viewed, not under other posts listed on the same page (for example a related posts section), so they always have their styles.
+* Removed an unused leftover file (public/class-emojfopo-public-fixed.php).
+
 = 1.3.1 =
 * Tested and confirmed compatible with WordPress 7.1.4.
 
@@ -138,6 +144,9 @@ Yes, basic statistics are available on the plugin settings page. More detailed a
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Adds a per-post switch to hide reactions, and stops loading the plugin's CSS, JS and emoji font on pages without reactions.
 
 = 1.3.0 =
 Adds a Reaction Analytics screen: totals, per-emoji breakdown, and your most-reacted posts.

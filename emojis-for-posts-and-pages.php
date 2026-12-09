@@ -4,7 +4,7 @@
  * Plugin URI: https://wordpress.org/plugins/emojis-for-posts-and-pages/
  * GitHub Plugin URI: https://github.com/gunjanjaswal/Emojis-For-Posts-And-Pages
  * Description: Add colorful emoji reactions to your WordPress posts and pages, similar to Facebook reactions.
- * Version: 1.3.1
+ * Version: 1.4.0
  * Author: Gunjan Jaswal
  * Author URI: https://gunjanjaswal.me
  * Donate link: https://ko-fi.com/gunjanjaswal
@@ -14,7 +14,7 @@
  * Domain Path: /languages
  * Requires at least: 5.0
  * Requires PHP: 7.4
- * Tested up to: 7.1
+ * Tested up to: 7.2
  */
 
 // If this file is called directly, abort.
@@ -26,7 +26,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Current plugin version.
  * Start at version 1.0.0 and use SemVer - https://semver.org
  */
-define( 'EMOJFOPO_VERSION', '1.3.1' );
+define( 'EMOJFOPO_VERSION', '1.4.0' );
 
 /**
  * Define plugin paths and URLs.

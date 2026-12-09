@@ -667,4 +667,68 @@ class Emojfopo_Admin {
     public function validate_yes_no($input) {
         return ($input === 'yes') ? 'yes' : 'no';
     }
+
+    /**
+     * Add the "Emoji Reactions" sidebar box to the edit screen of enabled post types.
+     *
+     * @since 1.4.0
+     */
+    public function add_reactions_meta_box() {
+        $post_types = (array) get_option('emojfopo_post_types', array('post'));
+        if (empty($post_types)) {
+            return;
+        }
+
+        add_meta_box(
+            'emojfopo_reactions_box',
+            __('Emoji Reactions', 'emojis-for-posts-and-pages'),
+            array($this, 'render_reactions_meta_box'),
+            $post_types,
+            'side',
+            'default'
+        );
+    }
+
+    /**
+     * Render the per-post "Hide reactions" checkbox.
+     *
+     * @since 1.4.0
+     * @param WP_Post $post Current post.
+     */
+    public function render_reactions_meta_box($post) {
+        wp_nonce_field('emojfopo_save_meta_box', 'emojfopo_meta_box_nonce');
+        $disabled = (bool) get_post_meta($post->ID, '_emojfopo_disabled', true);
+        ?>
+        <label>
+            <input type="checkbox" name="emojfopo_disabled" value="1" <?php checked($disabled); ?>>
+            <?php esc_html_e('Hide reactions on this post', 'emojis-for-posts-and-pages'); ?>
+        </label>
+        <?php
+    }
+
+    /**
+     * Save the per-post "Hide reactions" checkbox.
+     *
+     * @since 1.4.0
+     * @param int $post_id Post ID.
+     */
+    public function save_reactions_meta_box($post_id) {
+        if (!isset($_POST['emojfopo_meta_box_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['emojfopo_meta_box_nonce'])), 'emojfopo_save_meta_box')) {
+            return;
+        }
+
+        if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+            return;
+        }
+
+        if (wp_is_post_revision($post_id) || !current_user_can('edit_post', $post_id)) {
+            return;
+        }
+
+        if (!empty($_POST['emojfopo_disabled'])) {
+            update_post_meta($post_id, '_emojfopo_disabled', 1);
+        } else {
+            delete_post_meta($post_id, '_emojfopo_disabled');
+        }
+    }
 }

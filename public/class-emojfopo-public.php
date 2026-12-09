@@ -63,6 +63,10 @@ class Emojfopo_Public {
      * @return   void
      */
     public function enqueue_styles() {
+        if ( ! $this->is_reactions_request() ) {
+            return;
+        }
+
         wp_enqueue_style(
             $this->plugin_name,
             plugin_dir_url( __FILE__ ) . 'css/emojfopo-public.css',
@@ -87,6 +91,10 @@ class Emojfopo_Public {
      * @return   void
      */
     public function enqueue_scripts() {
+        if ( ! $this->is_reactions_request() ) {
+            return;
+        }
+
         wp_enqueue_script(
             $this->plugin_name,
             plugin_dir_url( __FILE__ ) . 'js/emojfopo-public.js',
@@ -126,8 +134,9 @@ class Emojfopo_Public {
      * @return   string    Modified post content with emoji reactions.
      */
     public function display_emoji_reactions($content) {
-        // Only show on singular posts of enabled post types
-        if (!is_singular() || !$this->should_show_reactions()) {
+        // Only under the post being viewed, matching where the assets load.
+        // Posts in other loops on the same page (related posts etc.) get none.
+        if ( ! $this->is_reactions_request() || (int) get_the_ID() !== (int) get_queried_object_id() ) {
             return $content;
         }
         
@@ -143,12 +152,12 @@ class Emojfopo_Public {
      * @since    1.0.0
      */
     public function display_floating_emoji_reactions() {
-        // Only show on singular posts of enabled post types
-        if (!is_singular() || !$this->should_show_reactions()) {
+        // Only on the post being viewed, matching where the assets load.
+        if ( ! $this->is_reactions_request() ) {
             return;
         }
-        
-        $post_id = get_the_ID();
+
+        $post_id = get_queried_object_id();
         $reactions_html = $this->get_reactions_html($post_id, true);
 
         // Allow the inline share <svg> icons in addition to standard post HTML.
@@ -167,16 +176,43 @@ class Emojfopo_Public {
     }
     
     /**
-     * Check if reactions should be shown for current post
+     * Check if reactions should be shown for a post
      *
      * @since    1.0.0
+     * @param    int       $post_id    Post ID. Defaults to the current post.
      * @return   boolean    Whether reactions should be shown.
      */
-    private function should_show_reactions() {
+    private function should_show_reactions( $post_id = 0 ) {
+        if ( ! $post_id ) {
+            $post_id = get_the_ID();
+        }
+
         $post_types = get_option('emojfopo_post_types', array('post'));
-        $current_post_type = get_post_type();
+        $current_post_type = get_post_type( $post_id );
         
-        return in_array($current_post_type, $post_types);
+        if ( ! in_array($current_post_type, $post_types) ) {
+            return false;
+        }
+
+        // Per-post "Hide reactions" switch.
+        return ! get_post_meta( $post_id, '_emojfopo_disabled', true );
+    }
+
+    /**
+     * Check if the current request will display reactions, so assets are
+     * only loaded where they are used.
+     *
+     * @since    1.4.0
+     * @return   boolean    Whether reactions will be shown on this request.
+     */
+    private function is_reactions_request() {
+        if ( ! is_singular() ) {
+            return false;
+        }
+
+        $post_id = get_queried_object_id();
+
+        return $post_id && $this->should_show_reactions( $post_id );
     }
     
     /**

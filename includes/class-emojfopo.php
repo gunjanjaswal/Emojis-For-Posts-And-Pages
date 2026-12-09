@@ -148,6 +148,10 @@ class Emojfopo {
 
         // Add Contact Developer + GitHub links to plugin row meta
         $this->loader->add_filter('plugin_row_meta', $plugin_admin, 'add_plugin_row_meta', 10, 2);
+
+        // Per-post "Hide reactions" switch
+        $this->loader->add_action('add_meta_boxes', $plugin_admin, 'add_reactions_meta_box');
+        $this->loader->add_action('save_post', $plugin_admin, 'save_reactions_meta_box');
     }
 
     /**
