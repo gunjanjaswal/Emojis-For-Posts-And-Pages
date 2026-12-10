@@ -1,6 +1,6 @@
 # 😀 Emojis for Posts and Pages 👍
 
-![Version](https://img.shields.io/badge/Version-1.4.0-orange.svg)
+![Version](https://img.shields.io/badge/Version-1.4.1-orange.svg)
 ![Requires WordPress](https://img.shields.io/badge/WordPress-5.0%2B-blue.svg)
 ![Tested up to](https://img.shields.io/badge/Tested%20up%20to-7.2-blue.svg)
 ![PHP Version](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)
@@ -128,6 +128,10 @@ If this plugin has been helpful, consider supporting development on Ko-fi:
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/gunjanjaswal)
 
 ## 📝 Changelog
+
+### Version 1.4.1
+- Security: the one reaction per visitor limit can no longer be bypassed with made-up headers. Sites behind a local reverse proxy still see each visitor's real address, and other setups can pass it with the emojfopo_client_ip filter.
+- Security: reactions are only accepted for posts that show them.
 
 ### Version 1.4.0
 - New: a "Hide reactions on this post" checkbox in the post editor sidebar, so you can turn reactions off for a single post or page.

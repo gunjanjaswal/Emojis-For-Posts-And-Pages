@@ -378,8 +378,8 @@ class Emojfopo_Public {
             wp_send_json_error(array('message' => esc_html__('Invalid data.', 'emojis-for-posts-and-pages')));
         }
         
-        // Verify post exists
-        if (!get_post($post_id)) {
+        // Verify post exists and shows reactions
+        if (!get_post($post_id) || !$this->should_show_reactions($post_id)) {
             wp_send_json_error(array('message' => esc_html__('Post not found.', 'emojis-for-posts-and-pages')));
         }
         
@@ -483,13 +483,33 @@ class Emojfopo_Public {
      * @return   string    User's IP address.
      */
     private function get_user_ip() {
-        if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
-            $ip = sanitize_text_field(wp_unslash($_SERVER['HTTP_CLIENT_IP']));
-        } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-            $ip = sanitize_text_field(wp_unslash($_SERVER['HTTP_X_FORWARDED_FOR']));
-        } else {
-            $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+        // Client-supplied headers (Client-IP, X-Forwarded-For) can be set to anything
+        // by the visitor, so only the connection address is trusted by default.
+        $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+
+        // When the connection comes from a private or loopback address, a local
+        // reverse proxy sits in front of PHP. Use the nearest public address it
+        // recorded, reading X-Forwarded-For from the right (the end the proxy wrote).
+        $public = FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE;
+        if ($ip && filter_var($ip, FILTER_VALIDATE_IP) && !filter_var($ip, FILTER_VALIDATE_IP, $public) && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+            $forwarded = array_reverse(array_map('trim', explode(',', sanitize_text_field(wp_unslash($_SERVER['HTTP_X_FORWARDED_FOR'])))));
+            foreach ($forwarded as $candidate) {
+                if (filter_var($candidate, FILTER_VALIDATE_IP, $public)) {
+                    $ip = $candidate;
+                    break;
+                }
+            }
         }
-        return $ip;
+
+        /**
+         * Filter the visitor IP used to limit reactions to one per post.
+         * Sites behind a trusted reverse proxy can return the real client IP here.
+         *
+         * @since 1.4.1
+         * @param string $ip Visitor IP address.
+         */
+        $ip = (string) apply_filters('emojfopo_client_ip', $ip);
+
+        return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '';
     }
 }

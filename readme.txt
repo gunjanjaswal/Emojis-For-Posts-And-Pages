@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/gunjanjaswal
 Tags: emoji, reactions, feedback, comments, social
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -94,6 +94,10 @@ Yes, basic statistics are available on the plugin settings page. More detailed a
 
 == Changelog ==
 
+= 1.4.1 =
+* Security: the one reaction per visitor limit can no longer be bypassed with made-up headers. Sites behind a local reverse proxy still see each visitor's real address, and other setups can pass it with the emojfopo_client_ip filter.
+* Security: reactions are only accepted for posts that show them.
+
 = 1.4.0 =
 * New: a "Hide reactions on this post" checkbox in the post editor sidebar, so you can turn reactions off for a single post or page.
 * Fix: the stylesheet, script and Noto Color Emoji font now load only on pages that actually show reactions, instead of on every page of the site.
@@ -144,6 +148,9 @@ Yes, basic statistics are available on the plugin settings page. More detailed a
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Security fix release. Please update.
 
 = 1.4.0 =
 Adds a per-post switch to hide reactions, and stops loading the plugin's CSS, JS and emoji font on pages without reactions.
