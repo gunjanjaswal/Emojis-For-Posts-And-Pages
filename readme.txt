@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/gunjanjaswal
 Tags: emoji, reactions, feedback, comments, social
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -94,6 +94,9 @@ Yes, basic statistics are available on the plugin settings page. More detailed a
 
 == Changelog ==
 
+= 1.4.2 =
+* Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
+
 = 1.4.1 =
 * Security: the one reaction per visitor limit can no longer be bypassed with made-up headers. Sites behind a local reverse proxy still see each visitor's real address, and other setups can pass it with the emojfopo_client_ip filter.
 * Security: reactions are only accepted for posts that show them.
@@ -148,6 +151,9 @@ Yes, basic statistics are available on the plugin settings page. More detailed a
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+Housekeeping release with no feature changes.
 
 = 1.4.1 =
 Security fix release. Please update.
